@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "citresewn",
+  "version": "${mod_version}",
+  "name": "CIT Resewn",
+  "description": "Re-implements MCPatcher's CIT",
+  "authors": [
+    "SHsuperCM"
+  ],
+  "license": "MIT",
+  "icon": "assets/citresewn/logo.png",
+  "contact": {
+    "homepage": "https://citresewn.shcm.io/",
+    "sources": "https://github.com/SHsuperCM/CITResewn",
+    "issues": "https://github.com/SHsuperCM/CITResewn/issues"
+  },
+
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "shcm.shsupercm.fabric.citresewn.CITResewn"
+    ],
+    "modmenu": [
+      "shcm.shsupercm.fabric.citresewn.config.CITResewnModMenu"
+    ],
+    "citresewn:condition": [
+      "shcm.shsupercm.fabric.citresewn.cit.builtin.conditions.core.WeightCondition",
+      "shcm.shsupercm.fabric.citresewn.cit.builtin.conditions.core.FallbackCondition"
+    ],
+    "citresewn:global_property": [
+      "shcm.shsupercm.fabric.citresewn.cit.builtin.conditions.core.FallbackCondition"
+    ]
+  },
+  "accessWidener" : "citresewn.accesswidener",
+  "mixins": [
+    "citresewn.mixins.json"
+  ],
+  "depends": {
+    "fabric": "*",
+    "fabricloader": "*",
+    "minecraft": "${mod_target_mc}"
+  },
+  "recommends": {
+    "modmenu": "*",
+    "cloth-config2": "*"
+  },
+  "breaks": {
+    "canvas": "*"
+  }
+}
